@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CHANNELS = ["Shopee","Makro PRO","LINE OA","Facebook","เว็บไซต์","หน้าร้าน","อื่นๆ"];
+const CHANNELS = ["Shopee","Makro PRO","Top Markets (DC)","Lemon Farm","LINE OA","Facebook","เว็บไซต์","หน้าร้าน","อื่นๆ"];
 const OTHER = "อื่นๆ";
 const CARRIERS = ["Flash Express","J&T Express","KEX (Kerry)","ไปรษณีย์ไทย / EMS","SPX Express","Best Express","DHL","Ninja Van","Lalamove","ลูกค้ารับเอง","อื่นๆ"];
 const MAX_PHOTOS = 6;
@@ -12,8 +12,11 @@ const HAS_WEBCAM = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMe
 const CFG = Object.assign({ SHEETS_URL: "", API_KEY: "" }, window.QC_CONFIG || {});
 
 /* ---------- version ---------- */
-const APP_VERSION = "1.5.0";
+const APP_VERSION = "1.5.1";
 const CHANGELOG = [
+  { v: "1.5.1", date: "2026-12-02", notes: [
+    "เพิ่มช่องทางการขาย Top Markets (DC) และ Lemon Farm"
+  ]},
   { v: "1.5.0", date: "2026-11-21", notes: [
     "เพิ่มตัวเลือกบริษัทขนส่ง (Flash, J&T, KEX, ไปรษณีย์ไทย, SPX ฯลฯ) เลือก “อื่นๆ” ต้องพิมพ์ระบุ",
     "บันทึกบริษัทขนส่งลงชีต QC_Records คอลัมน์ “ขนส่ง” และแสดงในประวัติ / ค้นหา / ไฟล์ CSV",
